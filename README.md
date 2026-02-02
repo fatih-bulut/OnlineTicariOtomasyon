@@ -108,6 +108,4 @@ Sorularınız veya geri bildirimleriniz için iletişime geçmekten çekinmeyin!
 
 ---
 
-<div align="center">
-⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
-</div>
+
