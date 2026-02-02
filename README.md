@@ -60,7 +60,7 @@ Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin:
 
 1.  **Projeyi Klonlayın**
     ```bash
-    git clone https://github.com/KULLANICI_ADINIZ/MVC_ONLINE_TICARI_OTOMASYON.git
+    git clone https://github.com/fatih-bulut/OnlineTicariOtomasyon.git
     ```
 
 2.  **Veritabanı Bağlantısını Yapılandırın**
@@ -99,10 +99,10 @@ MVC_ONLINE_TICARI_OTOMASYON/
 
 Sorularınız veya geri bildirimleriniz için iletişime geçmekten çekinmeyin!
 
-<a href="https://linkedin.com/in/fazlifatihbulut" target="_blank">
+<a href="https://www.linkedin.com/in/fatih-bulut06/" target="_blank">
 <img src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
 </a>
-<a href="mailto:iletisim@example.com">
+<a href="mailto:fatihbulut394@gmail.com">
 <img src="https://img.shields.io/badge/email-%23D14836.svg?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
 </a>
 
