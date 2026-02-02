@@ -1,0 +1,83 @@
+﻿@model MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar.Urun
+@{
+    ViewBag.Title = "YeniUrun";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2><i class="fas fa-box"></i> Yeni Ürün Sayfası</h2>
+<p class="text-muted"><small><i class="fas fa-info-circle"></i> Bu form hem Tag Helper hem Html Helper kullanmaktadır (Hibrit Örnek)</small></p>
+<br />
+
+<!-- Tag Helper ile form tanımı -->
+<form asp-action="YeniUrun" asp-controller="Urun" method="post" class="form-group">
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="UrunAd" class="control-label"></label>
+        <input asp-for="UrunAd" class="form-control" placeholder="Ürün adını giriniz..." />
+        <span asp-validation-for="UrunAd" class="text-danger"></span>
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="Marka" class="control-label"></label>
+        <input asp-for="Marka" class="form-control" placeholder="Marka giriniz..." />
+        <span asp-validation-for="Marka" class="text-danger"></span>
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="Stok" class="control-label"></label>
+        <input asp-for="Stok" type="number" class="form-control" placeholder="Stok adedi..." />
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="AlisFiyat" class="control-label"></label>
+        <input asp-for="AlisFiyat" type="number" step="0.01" class="form-control" placeholder="Alış fiyatı..." />
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="SatisFiyat" class="control-label"></label>
+        <input asp-for="SatisFiyat" type="number" step="0.01" class="form-control" placeholder="Satış fiyatı..." />
+    </div>
+    <br />
+    
+    <!-- Html Helper ile DropDownList (ViewBag gerektiği için) -->
+    <div class="form-group">
+        @Html.LabelFor(x => x.Kategori)
+        @Html.DropDownListFor(x=>x.Kategoriid,(List<SelectListItem>)ViewBag.dgr1 , new {@class = "form-control"})
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile input -->
+    <div class="form-group">
+        <label asp-for="UrunGorsel" class="control-label"></label>
+        <input asp-for="UrunGorsel" class="form-control" placeholder="Görsel URL'si..." />
+    </div>
+    <br />
+    
+    <!-- Tag Helper ile checkbox -->
+    <div class="form-group form-check">
+        <input asp-for="Durum" type="checkbox" class="form-check-input" />
+        <label asp-for="Durum" class="form-check-label">Aktif mi?</label>
+    </div>
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        <i class="fas fa-save"></i> Kaydet
+    </button>
+    <a asp-action="Index" asp-controller="Urun" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Geri Dön
+    </a>
+</form>
+
+@section Scripts {
+    @* Client-Side Validation Scripts *@
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

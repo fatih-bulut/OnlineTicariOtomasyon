@@ -1,0 +1,90 @@
+@using MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar
+@model List<KargoTakip>
+@{
+    ViewBag.Title = "Kargo Detayları";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var kargo = ViewBag.Kargo as KargoDetay;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                 <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-box"></i> Kargo Bilgisi</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Takip Kodu:</strong> @kargo.TakipKodu</li>
+                        <li class="list-group-item"><strong>Alıcı:</strong> @kargo.Alici</li>
+                        <li class="list-group-item"><strong>Personel:</strong> @kargo.Personel</li>
+                        <li class="list-group-item"><strong>Durum:</strong> 
+                            <span class="badge bg-warning text-dark">@kargo.Durum</span>
+                        </li>
+                        <li class="list-group-item"><strong>Tarih:</strong> @kargo.Tarih</li>
+                        <li class="list-group-item"><strong>Açıklama:</strong> @kargo.Aciklama</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="/Kargo/Index" class="btn btn-secondary w-100">
+                            <i class="fas fa-arrow-left"></i> Listeye Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus"></i> Yeni Hareket Ekle</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="/Kargo/HareketEkle">
+                        <input type="hidden" name="TakipKodu" value="@kargo.TakipKodu" />
+                        <div class="form-group mb-3">
+                            <label>Açıklama / Durum</label>
+                            <input type="text" name="Aciklama" class="form-control" placeholder="Örn: Dağıtıma Çıktı" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-save"></i> Hareketi Kaydet
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-route"></i> Takip Hareketleri</h5>
+                </div>
+                <div class="card-body">
+                     @if (Model != null && Model.Any())
+                    {
+                        <div class="timeline">
+                             <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>Açıklama</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach(var x in Model)
+                                    {
+                                        <tr>
+                                            <td>@x.TarihZaman.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>@x.Aciklama</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">Henüz hareket kaydı yok.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

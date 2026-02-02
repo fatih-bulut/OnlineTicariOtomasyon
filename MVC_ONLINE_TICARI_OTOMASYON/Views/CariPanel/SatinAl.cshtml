@@ -1,0 +1,61 @@
+@model MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar.Urun
+@{
+    ViewBag.Title = "Satın Al";
+    Layout = "~/Views/Shared/_CariLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">Sipariş Onayı</h3>
+                </div>
+                <div class="card-body">
+                    @if(ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Hata</div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                             @{
+                                string imagePath = Model.UrunGorsel;
+                                if (string.IsNullOrEmpty(imagePath))
+                                {
+                                    imagePath = "https://via.placeholder.com/300?text=No+Image";
+                                }
+                            }
+                            <img src="@imagePath" class="img-fluid rounded shadow-sm" style="max-height: 200px;" />
+                        </div>
+                        <div class="col-md-8">
+                            <h4>@Model.UrunAd</h4>
+                            <p class="text-muted">Marka: @Model.Marka</p>
+                            <h3 class="text-primary">@Model.SatisFiyat ₺</h3>
+                            <p>Mevcut Stok: <strong>@Model.Stok</strong></p>
+
+                            <form method="post" action="/CariPanel/SatinAl">
+                                <input type="hidden" name="Urunid" value="@Model.Urunid" />
+                                
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Adet Seçiniz:</label>
+                                    <input type="number" name="Adet" class="form-control" value="1" min="1" max="@Model.Stok" required />
+                                    <small class="text-muted">En fazla @Model.Stok adet alabilirsiniz.</small>
+                                </div>
+                                <hr />
+                                <div class="d-flex justify-content-between">
+                                    <a href="/CariPanel/Urunler" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Vazgeç
+                                    </a>
+                                    <button type="submit" class="btn btn-success px-5">
+                                        <i class="fas fa-check"></i> Siparişi Onayla
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

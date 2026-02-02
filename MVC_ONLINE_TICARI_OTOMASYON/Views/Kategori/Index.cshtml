@@ -1,0 +1,101 @@
+﻿@using MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar <!--Veri Tabanı Çağırmak İçin-->
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+@using X.PagedList.Mvc.Core.Fluent
+@using X.PagedList.Web.Common
+<!--Bu sayfada çağıracağın değerler-->
+@model X.PagedList.IPagedList<Kategori>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+<h3><i class="fas fa-tags"></i> Kategoriler</h3>
+
+<div class="mb-3">
+    <strong>İletişim:</strong> <email address="info@ticariotomasyon.com"></email>
+    <span class="ms-3"><strong>Destek Hattı:</strong></span> <phone number="0850 123 45 67"></phone>
+</div>
+
+<div class="mb-3">
+    @Html.Badge("Toplam: " + Model.TotalItemCount + " Kategori", "info")
+    @Html.StatusLabel(true)
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    @Html.AlertBox(TempData["ErrorMessage"].ToString(), "danger")
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    @Html.AlertBox(TempData["SuccessMessage"].ToString(), "success")
+}
+
+<table class="table table-bordered " style="margin-top:20px; margin-left:20px; margin-right:20px;">
+  
+    <tr>
+        
+        <th>Kategori Adı</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+    </tr>
+    
+    @foreach (var k in Model)
+    {
+<tr>
+   
+    <td>
+        @k.KategoriAd
+
+    </td>
+    <!-- Tag Helper kullanımı: asp-action, asp-controller, asp-route-id -->
+    <td>
+        <a href="javascript:void(0);" 
+           onclick="confirmDelete('@Url.Action("KategoriSil", "Kategori", new { id = k.KategoriID })', '@k.KategoriAd')" 
+           class="btn btn-danger btn-sil">
+            <i class="fas fa-trash"></i> Sil
+        </a>
+    </td>
+    <td>
+        <a asp-action="KategoriGetir" asp-controller="Kategori" asp-route-id="@k.KategoriID" class="btn btn-success">
+            <i class="fas fa-edit"></i> Güncelle
+        </a>
+    </td>
+
+</tr>
+   }
+</table>
+
+<!--Sayfalar arası geçiş için-->
+@Html.PagedListPager(Model, sayfa => Url.Action("Index", new { sayfa }), 
+    new PagedListRenderOptions { 
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" }
+    })
+
+
+@Html.IconButton("Kategori Ekle", "fas fa-plus", "btn-primary", Url.Action("KategoriEkle", "Kategori"))
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDelete(deleteUrl, itemName) {
+            Swal.fire({
+                title: 'Emin misiniz?',
+                text: '"' + itemName + '" kategorisini silmek istediğinizden emin misiniz?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Evet, Sil!',
+                cancelButtonText: 'İptal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = deleteUrl;
+                }
+            });
+        }
+    </script>
+}

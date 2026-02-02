@@ -1,0 +1,30 @@
+@*
+    Client-Side Validation Scripts Partial
+    jQuery Validation ve Unobtrusive Validation kütüphanelerini içerir.
+    Form doğrulama işlemleri için view'larda @section Scripts içinde kullanılır.
+*@
+
+<!-- jQuery Validation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+<!-- jQuery Validation Unobtrusive - ASP.NET Core ile entegrasyon için -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    // Türkçe hata mesajları
+    $.extend($.validator.messages, {
+        required: "Bu alan zorunludur.",
+        email: "Lütfen geçerli bir e-posta adresi giriniz.",
+        url: "Lütfen geçerli bir URL giriniz.",
+        date: "Lütfen geçerli bir tarih giriniz.",
+        number: "Lütfen geçerli bir sayı giriniz.",
+        digits: "Lütfen sadece rakam giriniz.",
+        equalTo: "Lütfen aynı değeri tekrar giriniz.",
+        maxlength: $.validator.format("Lütfen en fazla {0} karakter giriniz."),
+        minlength: $.validator.format("Lütfen en az {0} karakter giriniz."),
+        rangelength: $.validator.format("Lütfen {0} ile {1} arasında karakter giriniz."),
+        range: $.validator.format("Lütfen {0} ile {1} arasında bir değer giriniz."),
+        max: $.validator.format("Lütfen {0} değerinden küçük veya eşit bir değer giriniz."),
+        min: $.validator.format("Lütfen {0} değerinden büyük veya eşit bir değer giriniz.")
+    });
+</script>

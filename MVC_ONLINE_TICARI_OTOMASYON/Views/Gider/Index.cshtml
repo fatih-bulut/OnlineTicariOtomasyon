@@ -1,0 +1,32 @@
+@using MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar
+@model List<Gider>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<br />
+<h2>Gider Listesi</h2>
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Açıklama</th>
+        <th>Tarih</th>
+        <th>Tutar</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+    </tr>
+    @foreach(var k in Model)
+    {
+        <tr>
+            <td>@k.Giderid</td>
+            <td>@k.Aciklama</td>
+            <td>@k.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@k.Tutar.ToString("C")</td>
+            <td><a href="/Gider/GiderSil/@k.Giderid" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Gider/GiderGetir/@k.Giderid" class="btn btn-success">Güncelle</a></td>
+        </tr>
+    }
+</table>
+<a href="/Gider/GiderEkle" class="btn btn-info">Yeni Gider Ekle</a>

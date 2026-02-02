@@ -1,0 +1,23 @@
+@model MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar.Gider
+@{
+    ViewBag.Title = "GiderGetir";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<br />
+<h2>Gider Güncelleme İşlemi</h2>
+<br />
+@using (Html.BeginForm("GiderGuncelle", "Gider", FormMethod.Post))
+{
+    @Html.HiddenFor(x => x.Giderid)
+    @Html.LabelFor(x => x.Aciklama)
+    @Html.TextAreaFor(x => x.Aciklama, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.Tutar)
+    @Html.TextBoxFor(x => x.Tutar, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.Tarih)
+    @Html.TextBoxFor(x => x.Tarih, new { @class = "form-control", @type="datetime" })
+    <br />
+    <button class="btn btn-warning">Güncelle</button>
+}

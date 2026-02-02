@@ -1,0 +1,64 @@
+@using MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar
+@model List<Urun>
+@{
+    ViewBag.Title = "Ürünler";
+    Layout = "~/Views/Shared/_CariLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="mt-4">Ürünler</h2>
+    
+    <!-- Arama Formu -->
+    @using (Html.BeginForm("Urunler", "CariPanel", FormMethod.Get))
+    {
+        <div class="row mb-4">
+            <div class="col-md-10">
+                <input type="text" name="p" class="form-control" placeholder="Ürün Ara (Marka veya İsim)..." />
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100">Ara</button>
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var x in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <!-- Görsel Kontrolü -->
+                    @{
+                        string imagePath = x.UrunGorsel;
+                        if (string.IsNullOrEmpty(imagePath))
+                        {
+                            imagePath = "https://via.placeholder.com/300x200?text=No+Image";
+                        }
+                    }
+                    <img src="@imagePath" class="card-img-top" alt="@x.UrunAd" style="height: 200px; object-fit: cover;">
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@x.UrunAd</h5>
+                        <p class="card-text text-muted">@x.Marka</p>
+                        
+                        <div class="mt-auto">
+                            <h4 class="text-primary font-weight-bold">@x.SatisFiyat ₺</h4>
+                            
+                            @if(x.Stok > 0)
+                            {
+                                <span class="badge badge-success mb-2">Stokta Var (@x.Stok Adet)</span>
+                                <a href="/CariPanel/SatinAl/@x.Urunid" class="btn btn-success btn-block mt-2">
+                                    <i class="fas fa-shopping-cart"></i> Satın Al
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger mb-2">Tükendi</span>
+                                <button class="btn btn-secondary btn-block mt-2" disabled>Stok Yok</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

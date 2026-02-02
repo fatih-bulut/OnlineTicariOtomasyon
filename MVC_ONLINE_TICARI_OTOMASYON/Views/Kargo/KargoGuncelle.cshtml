@@ -1,0 +1,58 @@
+@model MVC_ONLINE_TICARI_OTOMASYON.Models.Siniflar.KargoDetay
+@{
+    ViewBag.Title = "Kargo Güncelle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0"><i class="fas fa-edit"></i> Kargo Bilgilerini Güncelle</h3>
+        </div>
+        <div class="card-body">
+            @using(Html.BeginForm("KargoGuncelle", "Kargo", FormMethod.Post))
+            {
+                @Html.HiddenFor(x => x.KargoDetayid)
+                
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Takip Kodu (Değiştirilemez)</label>
+                    <input type="text" value="@Model.TakipKodu" class="form-control" disabled readonly />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Personel</label>
+                    @Html.TextBoxFor(x => x.Personel, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Alıcı</label>
+                    @Html.TextBoxFor(x => x.Alici, new { @class = "form-control" })
+                </div>
+                
+                 <div class="form-group mb-3">
+                    <label class="fw-bold">Durum</label>
+                    @Html.TextBoxFor(x => x.Durum, new { @class = "form-control", placeholder = "Örn: Dağıtımda, Teslim Edildi" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Tarih</label>
+                    @Html.TextBoxFor(x => x.Tarih, "{0:yyyy-MM-dd HH:mm}", new { @class = "form-control" })
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Genel Açıklama</label>
+                    @Html.TextAreaFor(x => x.Aciklama, new { @class = "form-control", rows = "3" })
+                </div>
+
+                <div class="d-flex justify-content-between">
+                     <a href="/Kargo/Index" class="btn btn-secondary px-4">
+                        <i class="fas fa-times"></i> İptal
+                    </a>
+                    <button class="btn btn-success px-5">
+                        <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
